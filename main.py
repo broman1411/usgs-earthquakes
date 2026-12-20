@@ -3,8 +3,17 @@ from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 import requests
 
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse
+from pathlib import Path
+import requests
+
 app = FastAPI()
-templates = Jinja2Templates(directory=".")
+
+# Абсолютный путь к папке с main.py — шаблоны будут найдены всегда
+BASE_DIR = Path(__file__).resolve().parent
+templates = Jinja2Templates(directory=str(BASE_DIR))
 
 FEEDS = {"significant", "4.5", "2.5", "1.0", "all"}
 PERIODS = {"hour", "day", "week", "month"}
